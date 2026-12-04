@@ -2002,8 +2002,8 @@
   const S = {
     ancho: 88, alto: 100, radio: 14, pared: 2.4, pf: 16, pt: 26,
     pOled: [0, 14], ventana: [59, 30.5], pLed: [-27, -22], dLed: 5.4, pLdr: [27, -22], dLdr: 5.2, pTouch: [0, -26],
-    micY: -16, dMic: 5, placa: [70, 60], pPlaca: [-6, 2], usbX: -6, usbAncho: 14, usbAlto: 8,
-    servoY: -12, servoL: 22.8, servoT: 12.4, servoAlto: 22.7, pata: 9
+    micY: -16, dMic: 5, placa: [70, 60], pPlaca: [-6, 2], usbX: -6, usbAncho: 16, usbAlto: 10,
+    servoY: -12, servoL: 22.8, servoT: 12.4, servoAlto: 22.7, pata: 16
   };
   function rrInto(p, w, h, r) {
     const x = -w / 2, y = -h / 2;
@@ -2053,9 +2053,11 @@
 
   // Patitas de goma
   const goma = mate(0x15181d, 0.9, 0);
-  [[-30, -18], [30, -18], [-30, 6], [30, 6]].forEach((p) => {
-    const pie = new THREE.Mesh(new THREE.CylinderGeometry(5, 5, S.pata, 20), goma);
-    pie.position.set(p[0], -S.alto / 2 - S.pata / 2, p[1]); pie.castShadow = true; dev.add(pie);
+  [[-26, -18], [26, -18], [-26, -6], [26, -6]].forEach((p) => {       // patas impresas de 16 mm con un disco de goma pegado
+    const pie = new THREE.Mesh(new THREE.CylinderGeometry(6, 6, S.pata - 2, 24), plaMatOsc);
+    pie.position.set(p[0], -S.alto / 2 - (S.pata - 2) / 2, p[1]); pie.castShadow = true; dev.add(pie);
+    const disco = new THREE.Mesh(new THREE.CylinderGeometry(6.4, 6.4, 2, 24), goma);
+    disco.position.set(p[0], -S.alto / 2 - S.pata + 1, p[1]); disco.castShadow = true; dev.add(disco);
   });
 
   // Agujeros (se dibujan como discos negros pegados a la pared)
@@ -2064,7 +2066,7 @@
   disco(S.dMic, [-S.ancho / 2 - 0.05, S.micY, S.pf / 2], [0, -Math.PI / 2, 0]);                 // microfono, pared izquierda
   [-5, 0, 5].forEach((x) => disco(2.2, [x, S.alto / 2 + 0.05, S.pf / 2], [-Math.PI / 2, 0, 0])); // buzzer, pared superior
   const usbHueco = new THREE.Mesh(new THREE.PlaneGeometry(S.usbAncho, S.usbAlto), negro);         // salida USB, pared inferior
-  usbHueco.rotation.x = Math.PI / 2; usbHueco.position.set(S.usbX, -S.alto / 2 - 0.05, -S.pt + S.pared + 3 + 5); dev.add(usbHueco);
+  usbHueco.rotation.x = Math.PI / 2; usbHueco.position.set(S.usbX, -S.alto / 2 - 0.05, -S.pt + S.pared + 15); dev.add(usbHueco);
   // tornillos M3 de la tapa trasera
   [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach((s) => {
     const t = new THREE.Mesh(new THREE.CylinderGeometry(3.2, 1.7, 1.6, 16), mate(0x9aa3ab, 0.4, 0.8));
@@ -2149,9 +2151,9 @@
   // ---- Conector USB y cable ----
   const yUsb = -S.alto / 2;
   const boot = new THREE.Mesh(new THREE.BoxGeometry(11, 10, 7), mate(0x15181f, 0.7, 0));
-  boot.position.set(S.usbX, yUsb - 5 + 0.6, -S.pt + S.pared + 8); boot.castShadow = true; dev.add(boot);
+  boot.position.set(S.usbX, yUsb - 5 + 0.6, -S.pt + S.pared + 15); boot.castShadow = true; dev.add(boot);
   const pCable = new THREE.Vector3();
-  const usbMundo = new THREE.Vector3(S.usbX, yUsb - 8, -S.pt + S.pared + 8); dev.localToWorld(usbMundo);
+  const usbMundo = new THREE.Vector3(S.usbX, yUsb - 8, -S.pt + S.pared + 15); dev.localToWorld(usbMundo);
   const curvaUsb = new THREE.CatmullRomCurve3([
     usbMundo.clone(), new THREE.Vector3(usbMundo.x, 3.2, usbMundo.z - 14), new THREE.Vector3(usbMundo.x - 25, 3, usbMundo.z - 50),
     new THREE.Vector3(usbMundo.x - 120, 3, usbMundo.z - 80), new THREE.Vector3(usbMundo.x - 300, 3, usbMundo.z - 130)
